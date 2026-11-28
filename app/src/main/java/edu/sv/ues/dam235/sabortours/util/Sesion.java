@@ -10,6 +10,8 @@ import edu.sv.ues.dam235.sabortours.data.local.Usuario;
 import edu.sv.ues.dam235.sabortours.ui.HomeActivity;
 import edu.sv.ues.dam235.sabortours.ui.LoginActivity;
 import edu.sv.ues.dam235.sabortours.ui.negocio.NegocioActivity;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class Sesion {
 
@@ -21,16 +23,27 @@ public class Sesion {
         u.correo = doc.getString("correo");
         u.telefono = doc.getString("telefono");
         u.rol = doc.getString("rol");
+        u.fotoUrl = doc.getString("fotoUrl");
         return u;
     }
 
     // Guarda el perfil en Room y abre la pantalla que corresponde al rol
     public static void entrar(Activity a, Usuario u) {
+        sincronizarCorreo(u);
         Context app = a.getApplicationContext();
         AppDatabase.io.execute(() -> {
             AppDatabase.get(app).usuarioDao().guardar(u);
             a.runOnUiThread(() -> irAInicio(a, u.rol));
         });
+    }
+
+    // Si el correo de Auth cambió (verifyBeforeUpdateEmail), se pone al día el perfil en Firestore
+    private static void sincronizarCorreo(Usuario u) {
+        FirebaseUser fu = FirebaseAuth.getInstance().getCurrentUser();
+        if (fu == null || fu.getEmail() == null) return;
+        if (u.correo != null && fu.getEmail().equalsIgnoreCase(u.correo)) return;
+        u.correo = fu.getEmail();
+        FirebaseFirestore.getInstance().collection("usuarios").document(u.id).update("correo", u.correo);
     }
 
     public static void irAInicio(Activity a, String rol) {

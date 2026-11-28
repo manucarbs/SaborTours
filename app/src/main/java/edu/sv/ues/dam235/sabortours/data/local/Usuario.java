@@ -12,4 +12,5 @@ public class Usuario {
     public String correo;
     public String telefono;
     public String rol;       // "cliente" o "comerciante"
+    public String fotoUrl;   // foto de perfil como data URI (opcional)
 }
