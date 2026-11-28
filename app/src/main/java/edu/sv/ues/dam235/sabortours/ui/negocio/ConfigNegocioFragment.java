@@ -40,6 +40,8 @@ import com.google.android.material.chip.Chip;
 import java.util.ArrayList;
 import edu.sv.ues.dam235.sabortours.util.Categorias;
 import edu.sv.ues.dam235.sabortours.util.Lista;
+import com.google.android.material.materialswitch.MaterialSwitch;
+import edu.sv.ues.dam235.sabortours.util.Tema;
 
 public class ConfigNegocioFragment extends Fragment {
 
@@ -122,6 +124,9 @@ public class ConfigNegocioFragment extends Fragment {
         btnApertura.setOnClickListener(x -> elegirHora(true));
         btnCierre.setOnClickListener(x -> elegirHora(false));
         v.findViewById(R.id.btnCfgGuardar).setOnClickListener(x -> guardar());
+        MaterialSwitch swOscuro = v.findViewById(R.id.swCfgModoOscuro);
+        swOscuro.setChecked(Tema.esOscuro(requireContext()));
+        swOscuro.setOnCheckedChangeListener((b, marcado) -> Tema.establecer(requireContext(), marcado));
         v.findViewById(R.id.btnCerrarSesion).setOnClickListener(x -> Sesion.cerrar(requireActivity()));
 
         v.findViewById(R.id.btnCfgUsarGps).setOnClickListener(x -> {

@@ -10,4 +10,6 @@
 
     <!-- Modo oscuro (Dark Mode) -->
     <bool name="barras_claras">true</bool>
+    <color name="sabor_red">#8B0A0A</color>
+    <color name="sabor_red_text">#8B0A0A</color>
 </resources>

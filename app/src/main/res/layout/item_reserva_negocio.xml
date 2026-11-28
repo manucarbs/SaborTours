@@ -70,7 +70,7 @@
                 android:layout_weight="1"
                 android:layout_marginEnd="8dp"
                 android:text="Rechazar"
-                android:textColor="#8B0A0A" />
+                android:textColor="@color/sabor_red_text"/>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRnAceptar"

@@ -318,6 +318,13 @@
                 android:layout_height="wrap_content"
                 android:text="Premium"/>
         </com.google.android.material.chip.ChipGroup>
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/swCfgModoOscuro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Modo oscuro"
+            android:textColor="@color/sabor_black_text"/>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -340,7 +347,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 android:text="Cerrar Sesión"
-                app:backgroundTint="#8B0A0A"/>
+                app:backgroundTint="@color/sabor_red_text"/>
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
