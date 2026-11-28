@@ -15,7 +15,8 @@
             android:text="¡Hola!"
             android:textSize="24sp"
             android:textStyle="bold"
-            android:textColor="@color/sabor_black_text"/>
+            android:textColor="@color/sabor_black_text"
+            android:id="@+id/tvSaludo"/>
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

@@ -24,6 +24,8 @@ import edu.sv.ues.dam235.sabortours.util.FiltroRestaurantes;
 import edu.sv.ues.dam235.sabortours.ui.HomeActivity;
 import edu.sv.ues.dam235.sabortours.util.UbicacionGps;
 import edu.sv.ues.dam235.sabortours.ui.ChipsCategorias;
+import edu.sv.ues.dam235.sabortours.data.repository.UsuarioRepository;
+import edu.sv.ues.dam235.sabortours.util.Nombres;
 
 public class HomeFragment extends Fragment {
 
@@ -76,6 +78,10 @@ public class HomeFragment extends Fragment {
         TextView tvUbicacion = view.findViewById(R.id.tvUbicacionHome);
         UbicacionGps.etiqueta().observe(getViewLifecycleOwner(), t -> tvUbicacion.setText("📍 " + t));
         tvUbicacion.setOnClickListener(v -> ((HomeActivity) requireActivity()).pedirUbicacion());
+
+        TextView tvSaludo = view.findViewById(R.id.tvSaludo);
+        new UsuarioRepository(requireContext()).usuario().observe(getViewLifecycleOwner(),
+                u -> tvSaludo.setText(Nombres.saludo(u == null ? null : u.nombre)));
 
         return view;
     }

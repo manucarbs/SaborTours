@@ -63,6 +63,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="Cancelar reserva"
-            android:textColor="#8B0A0A" />
+            android:textColor="@color/sabor_red_text"/>
     </LinearLayout>
 </androidx.cardview.widget.CardView>

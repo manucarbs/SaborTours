@@ -37,7 +37,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="No disponible"
-                android:textColor="#8B0A0A"
+                android:textColor="@color/sabor_red_text"
                 android:textSize="12sp"
                 android:visibility="gone"/>
             <LinearLayout
@@ -65,7 +65,7 @@
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
                     android:text="Borrar"
-                    android:textColor="#8B0A0A"/>
+                    android:textColor="@color/sabor_red_text"/>
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

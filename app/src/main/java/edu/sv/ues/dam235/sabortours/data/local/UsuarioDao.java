@@ -4,6 +4,7 @@ import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.lifecycle.LiveData;
 
 @Dao
 public interface UsuarioDao {
@@ -12,4 +13,13 @@ public interface UsuarioDao {
 
     @Query("SELECT * FROM usuarios WHERE id = :id LIMIT 1")
     Usuario buscarPorId(String id);
+    @Query("SELECT * FROM usuarios WHERE id = :id LIMIT 1")
+    LiveData<Usuario> observar(String id);
+
+    @Query("UPDATE usuarios SET nombre = :nombre, telefono = :telefono WHERE id = :id")
+    void actualizarDatos(String id, String nombre, String telefono);
+
+    @Query("UPDATE usuarios SET fotoUrl = :fotoUrl WHERE id = :id")
+    void actualizarFoto(String id, String fotoUrl);
+
 }
