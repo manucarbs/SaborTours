@@ -8,7 +8,7 @@ import edu.sv.ues.dam235.sabortours.data.local.Restaurante;
 public class FiltroRestaurantes {
 
     // Zona que Inicio considera "cerca", en km desde la ubicación actual
-    public static final double RADIO_CERCA_KM = 3.0;
+    public static final double RADIO_CERCA_KM = 10.0;
 
     /** Explorar: filtra y ordena por rating o por distancia. El plan de pago no influye aquí. */
     public static List<Restaurante> aplicar(List<Restaurante> todos, String categoria, String texto, boolean porRating) {
