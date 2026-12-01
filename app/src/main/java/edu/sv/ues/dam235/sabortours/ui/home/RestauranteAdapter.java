@@ -16,6 +16,7 @@ import edu.sv.ues.dam235.sabortours.R;
 import edu.sv.ues.dam235.sabortours.data.local.Restaurante;
 import edu.sv.ues.dam235.sabortours.ui.DetalleRestauranteActivity;
 import edu.sv.ues.dam235.sabortours.util.Ubicacion;
+import edu.sv.ues.dam235.sabortours.util.FiltroRestaurantes;
 
 public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.ViewHolder> {
 
@@ -39,6 +40,7 @@ public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.
         String tipo = r.tipoComida != null && !r.tipoComida.isEmpty() ? r.tipoComida : r.categoria;
 
         h.tvNombre.setText(r.nombre);
+        h.tvDestacado.setVisibility(FiltroRestaurantes.pesoPlan(r) > 0 ? View.VISIBLE : View.GONE);
         h.tvCategoria.setText(tipo + " · " + r.precio);
         h.tvRating.setText(r.numResenas == 0
                 ? "Sin reseñas aún"
@@ -67,12 +69,13 @@ public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.
 
     static class ViewHolder extends RecyclerView.ViewHolder {
         ImageView ivImagen;
-        TextView tvNombre, tvCategoria, tvRating, tvDistancia;
+        TextView tvNombre, tvDestacado, tvCategoria, tvRating, tvDistancia;
 
         ViewHolder(@NonNull View v) {
             super(v);
             ivImagen = v.findViewById(R.id.ivRestaurante);
             tvNombre = v.findViewById(R.id.tvNombre);
+            tvDestacado = v.findViewById(R.id.tvDestacado);
             tvCategoria = v.findViewById(R.id.tvCategoria);
             tvRating = v.findViewById(R.id.tvRating);
             tvDistancia = v.findViewById(R.id.tvDistancia);
