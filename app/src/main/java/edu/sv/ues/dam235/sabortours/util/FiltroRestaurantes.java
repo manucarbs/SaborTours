@@ -7,20 +7,58 @@ import edu.sv.ues.dam235.sabortours.data.local.Restaurante;
 
 public class FiltroRestaurantes {
 
-    /** categoria: "Todos" o el nombre de una categoría del catálogo. */
+    // Zona que Inicio considera "cerca", en km desde la ubicación actual
+    public static final double RADIO_CERCA_KM = 10.0;
+
+    /** Explorar: filtra y ordena por rating o por distancia. El plan de pago no influye aquí. */
     public static List<Restaurante> aplicar(List<Restaurante> todos, String categoria, String texto, boolean porRating) {
+        List<Restaurante> res = filtrar(todos, categoria, texto);
+        if (porRating) {
+            Collections.sort(res, (a, b) -> {
+                int porNota = Double.compare(b.rating, a.rating);
+                return porNota != 0 ? porNota : Double.compare(distancia(a), distancia(b));
+            });
+        } else {
+            Collections.sort(res, (a, b) -> Double.compare(distancia(a), distancia(b)));
+        }
+        return res;
+    }
+
+    /**
+     * Inicio: primero lo que está dentro de la zona cercana y, dentro de ella, el plan más alto.
+     * Lo que queda fuera del radio va después, ordenado solo por distancia.
+     */
+    public static List<Restaurante> aplicarInicio(List<Restaurante> todos, String categoria, String texto) {
+        List<Restaurante> res = filtrar(todos, categoria, texto);
+        Collections.sort(res, (a, b) -> {
+            boolean cercaA = distancia(a) <= RADIO_CERCA_KM;
+            boolean cercaB = distancia(b) <= RADIO_CERCA_KM;
+            if (cercaA != cercaB) return cercaA ? -1 : 1;
+            if (cercaA) {
+                int porPlan = Integer.compare(pesoPlan(b), pesoPlan(a));
+                if (porPlan != 0) return porPlan;
+            }
+            return Double.compare(distancia(a), distancia(b));
+        });
+        return res;
+    }
+
+    /** premium = 2, standard = 1, básico (o sin plan) = 0 */
+    public static int pesoPlan(Restaurante r) {
+        if ("premium".equals(r.plan)) return 2;
+        if ("standard".equals(r.plan)) return 1;
+        return 0;
+    }
+
+    private static List<Restaurante> filtrar(List<Restaurante> todos, String categoria, String texto) {
         String idCategoria = idDeCategoria(categoria);      // null = todas
         List<String> buscadas = Texto.raices(texto);
         List<Restaurante> res = new ArrayList<>();
-
         for (Restaurante r : todos) {
             if (idCategoria != null && !idsDe(r).contains(idCategoria)) continue;
             if (!coincideTexto(r, buscadas)) continue;
             res.add(r);
         }
-
-        if (porRating) Collections.sort(res, (a, b) -> Double.compare(b.rating, a.rating));
-        else Collections.sort(res, (a, b) -> Double.compare(distancia(a), distancia(b)));
         return res;
     }
 

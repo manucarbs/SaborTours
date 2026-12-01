@@ -87,7 +87,7 @@ public class HomeFragment extends Fragment {
     }
 
     private void aplicar() {
-        List<Restaurante> res = FiltroRestaurantes.aplicar(todos, categoria, texto, false);
+        List<Restaurante> res = FiltroRestaurantes.aplicarInicio(todos, categoria, texto);
         adapter.setLista(res);
         tvVacio.setText(todos.isEmpty() ? "Aún no hay restaurantes para mostrar" : "No encontramos resultados");
         tvVacio.setVisibility(res.isEmpty() ? View.VISIBLE : View.GONE);

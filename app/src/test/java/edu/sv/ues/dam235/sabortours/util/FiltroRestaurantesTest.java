@@ -5,6 +5,7 @@ import static org.junit.Assert.assertEquals;
 import java.util.Arrays;
 import java.util.List;
 import org.junit.Test;
+import org.junit.Before;
 import edu.sv.ues.dam235.sabortours.data.local.Restaurante;
 
 public class FiltroRestaurantesTest {
@@ -66,5 +67,47 @@ public class FiltroRestaurantesTest {
 
     @Test public void sinTextoNiCategoriaDevuelveTodos() {
         assertEquals(4, FiltroRestaurantes.aplicar(todos, "Todos", "", false).size());
+    }
+
+    @Before
+    public void ubicacionPorDefecto() {
+        Ubicacion.lat = 13.6769;
+        Ubicacion.lng = -89.2797;
+    }
+
+    private static Restaurante conPlan(String id, String plan, double lat, double lng, double rating) {
+        Restaurante r = rest(id, id, "Otros", "otros", "");
+        r.plan = plan;
+        r.latitud = lat;
+        r.longitud = lng;
+        r.rating = rating;
+        return r;
+    }
+
+    private static String ordenIds(List<Restaurante> res) {
+        StringBuilder sb = new StringBuilder();
+        for (Restaurante r : res) sb.append(r.id).append(' ');
+        return sb.toString().trim();
+    }
+
+    @Test public void inicioPrimeroLaZonaCercanaYElPlanMasAlto() {
+        Restaurante basicoCerca = conPlan("basico", "basico", 13.6775, -89.2797, 4.9);      // ~0,1 km
+        Restaurante premiumCerca = conPlan("premium", "premium", 13.6859, -89.2797, 3.0);   // ~1,0 km
+        Restaurante standardCerca = conPlan("standard", "standard", 13.6769, -89.2617, 3.0); // ~1,9 km
+        Restaurante premiumLejos = conPlan("lejos", "premium", 13.8000, -89.2797, 5.0);     // ~13 km
+        List<Restaurante> lista = Arrays.asList(premiumLejos, basicoCerca, standardCerca, premiumCerca);
+
+        assertEquals("premium standard basico lejos",
+                ordenIds(FiltroRestaurantes.aplicarInicio(lista, "Todos", "")));
+    }
+
+    @Test public void exploraOrdenaPorRatingSinImportarElPlan() {
+        Restaurante basicoCerca = conPlan("basico", "basico", 13.6775, -89.2797, 4.9);
+        Restaurante premiumCerca = conPlan("premium", "premium", 13.6859, -89.2797, 3.0);
+        Restaurante standardCerca = conPlan("standard", "standard", 13.6769, -89.2617, 3.0);
+        List<Restaurante> lista = Arrays.asList(premiumCerca, standardCerca, basicoCerca);
+
+        assertEquals("basico premium standard",
+                ordenIds(FiltroRestaurantes.aplicar(lista, "Todos", "", true)));
     }
 }

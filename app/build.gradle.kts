@@ -27,6 +27,11 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         manifestPlaceholders["MAPS_API_KEY"] = propiedadesLocales.getProperty("MAPS_API_KEY", "")
+
+        buildConfigField("String", "STRIPE_PUBLISHABLE_KEY",
+            "\"${propiedadesLocales.getProperty("STRIPE_PUBLISHABLE_KEY", "")}\"")
+        buildConfigField("String", "STRIPE_SECRET_KEY",
+            "\"${propiedadesLocales.getProperty("STRIPE_SECRET_KEY", "")}\"")
     }
 
     buildTypes {
@@ -40,6 +45,10 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 }
 
@@ -81,4 +90,7 @@ dependencies {
     // GPS (sin clave) y mapa OpenStreetMap (sin clave)
     implementation("com.google.android.gms:play-services-location:21.3.0")
     implementation("com.google.android.gms:play-services-maps:19.0.0")
+
+    // Pagos en modo de pruebas (Stripe)
+    implementation("com.stripe:stripe-android:23.25.1")
 }

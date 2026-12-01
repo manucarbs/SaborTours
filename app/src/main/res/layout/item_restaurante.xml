@@ -22,6 +22,15 @@
             android:orientation="vertical"
             android:padding="12dp">
             <TextView
+                android:id="@+id/tvDestacado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Destacado"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/sabor_green_dark"
+                android:visibility="gone"/>
+            <TextView
                 android:id="@+id/tvNombre"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

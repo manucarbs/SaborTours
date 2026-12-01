@@ -42,6 +42,16 @@ import edu.sv.ues.dam235.sabortours.util.Categorias;
 import edu.sv.ues.dam235.sabortours.util.Lista;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import edu.sv.ues.dam235.sabortours.util.Tema;
+import com.stripe.android.PaymentConfiguration;
+import com.stripe.android.paymentsheet.PaymentSheet;
+import com.stripe.android.paymentsheet.PaymentSheetResult;
+import edu.sv.ues.dam235.sabortours.BuildConfig;
+import edu.sv.ues.dam235.sabortours.data.repository.PagoRepository;
+import edu.sv.ues.dam235.sabortours.util.Planes;
+import com.google.firebase.firestore.FieldValue;
+import com.google.firebase.firestore.FirebaseFirestore;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ConfigNegocioFragment extends Fragment {
 
@@ -53,6 +63,11 @@ public class ConfigNegocioFragment extends Fragment {
     private TextInputEditText etEtiquetas;
     private MaterialButton btnApertura, btnCierre;
     private ChipGroup chipPlan;
+    private PaymentSheet paymentSheet;
+    private String planPendiente = null;   // plan que se está pagando
+    private String intentoId = null;     // id del cobro de Stripe en curso
+    private String planPagado = null;      // plan ya pagado, listo para guardarse
+    private boolean cobrando = false;
 
     private Restaurante actual;          // el negocio tal como está en Room
     private boolean cargado = false;     // para llenar el formulario solo una vez
@@ -81,6 +96,12 @@ public class ConfigNegocioFragment extends Fragment {
                 if (res.getResultCode() == Activity.RESULT_OK && d != null)
                     ponerCoordenadas(d.getDoubleExtra("lat", 0), d.getDoubleExtra("lng", 0));
             });
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        paymentSheet = new PaymentSheet.Builder(this::alResultadoDelPago).build(this);
+    }
 
     @Nullable
     @Override
@@ -332,6 +353,11 @@ public class ConfigNegocioFragment extends Fragment {
 
         int planId = chipPlan.getCheckedChipId();
         String plan = planId == R.id.chipPremium ? "premium" : planId == R.id.chipStandard ? "standard" : "basico";
+        // Subir de plan se cobra primero; el negocio solo se guarda si el pago se completa
+        if (Planes.peso(plan) > Planes.peso(actual.plan) && !plan.equals(planPagado)) {
+            cobrar(plan);
+            return;
+        }
 
         actual.nombre = nombre;
         actual.tipoComida = texto(etTipo);
@@ -352,6 +378,7 @@ public class ConfigNegocioFragment extends Fragment {
 
         new NegocioRepository(requireContext()).guardarNegocio(actual, fotoCambiada);
         fotoCambiada = false;
+        planPagado = null;
         Toast.makeText(getContext(), "Cambios guardados", Toast.LENGTH_SHORT).show();
     }
 
@@ -393,5 +420,75 @@ public class ConfigNegocioFragment extends Fragment {
             if (!repetida) res.add(e);
         }
         return res;
+    }
+
+    // Pide el cobro a Stripe y abre la hoja de pago
+    private void cobrar(String plan) {
+        if (cobrando) return;
+        if (!PagoRepository.configurado()) {
+            Toast.makeText(getContext(), "El pago de prueba no está configurado en este equipo "
+                    + "(faltan las claves de Stripe en local.properties)", Toast.LENGTH_LONG).show();
+            return;
+        }
+        cobrando = true;
+        Toast.makeText(getContext(), "Preparando el pago…", Toast.LENGTH_SHORT).show();
+        PagoRepository.crearIntento(Planes.centavos(plan),
+                "Plan " + Planes.nombre(plan) + " de SaborTours", actual.id,
+                new PagoRepository.Respuesta() {
+                    @Override public void ok(String clientSecret) {
+                        if (!isAdded()) { cobrando = false; return; }
+                        PaymentConfiguration.init(requireContext().getApplicationContext(),
+                                BuildConfig.STRIPE_PUBLISHABLE_KEY);
+                        intentoId = PagoRepository.idDeIntento(clientSecret);
+                        planPendiente = plan;
+                        paymentSheet.presentWithPaymentIntent(clientSecret,
+                                new PaymentSheet.Configuration.Builder("SaborTours").build());
+                    }
+                    @Override public void error(String mensaje) {
+                        cobrando = false;
+                        if (isAdded()) Toast.makeText(getContext(), mensaje, Toast.LENGTH_LONG).show();
+                    }
+                });
+    }
+
+    private void alResultadoDelPago(PaymentSheetResult resultado) {
+        cobrando = false;
+        if (resultado instanceof PaymentSheetResult.Completed) {
+            registrarPago(planPendiente);
+            planPagado = planPendiente;
+            guardar();   // ahora sí se guarda, con el plan nuevo
+        } else if (resultado instanceof PaymentSheetResult.Canceled) {
+            volverAlPlanActual();
+            Toast.makeText(getContext(), "Pago cancelado. El plan no cambió.", Toast.LENGTH_SHORT).show();
+        } else if (resultado instanceof PaymentSheetResult.Failed) {
+            volverAlPlanActual();
+            Throwable e = ((PaymentSheetResult.Failed) resultado).getError();
+            Toast.makeText(getContext(), "No se pudo completar el pago: " + e.getMessage(),
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void volverAlPlanActual() {
+        if (actual == null) return;
+        if ("premium".equals(actual.plan)) chipPlan.check(R.id.chipPremium);
+        else if ("standard".equals(actual.plan)) chipPlan.check(R.id.chipStandard);
+        else chipPlan.check(R.id.chipBasico);
+    }
+
+    // Deja constancia del pago en Firestore: restaurantes/{id}/pagos/{id del cobro}
+    private void registrarPago(String plan) {
+        if (intentoId == null || actual == null) return;
+        Map<String, Object> pago = new HashMap<>();
+        pago.put("plan", plan);
+        pago.put("centavos", Planes.centavos(plan));
+        pago.put("moneda", "usd");
+        pago.put("paymentIntentId", intentoId);
+        pago.put("creado", FieldValue.serverTimestamp());
+        FirebaseFirestore.getInstance().collection("restaurantes").document(actual.id)
+                .collection("pagos").document(intentoId).set(pago)
+                .addOnFailureListener(e -> {
+                    if (isAdded()) Toast.makeText(getContext(),
+                            "El pago se hizo, pero no se pudo guardar el comprobante", Toast.LENGTH_LONG).show();
+                });
     }
 }
