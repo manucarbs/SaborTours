@@ -9,54 +9,78 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
-        <TextView
-            android:layout_width="wrap_content"
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="¡Hola!"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:textColor="@color/sabor_black_text"
-            android:id="@+id/tvSaludo"/>
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="¿Qué quieres comer hoy?"
-            android:textColor="@color/sabor_gray_text"
-            android:layout_marginBottom="16dp"/>
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="@color/sabor_green_container"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+                <TextView
+                    android:id="@+id/tvSaludo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="¡Hola!"
+                    android:textColor="@color/sabor_on_green_container"
+                    android:textSize="28sp"
+                    android:textStyle="bold"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="¿Qué quieres comer hoy?"
+                    android:textColor="@color/sabor_on_green_container"
+                    android:textSize="16sp"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <EditText
             android:id="@+id/etBuscarHome"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:hint="Buscar restaurantes o comida..."
             android:background="@drawable/bg_search"
+            android:drawableStart="@drawable/ic_nav_explorar"
+            android:drawablePadding="10dp"
+            android:drawableTint="@color/sabor_gray_text"
+            android:hint="Buscar restaurantes o comida..."
             android:inputType="text"
             android:maxLines="1"
             android:paddingHorizontal="16dp"
-            android:drawableStart="@drawable/ic_search"
-            android:drawablePadding="10dp"
-            android:drawableTint="@color/sabor_gray_text"
             android:textColor="@color/sabor_black_text"
             android:textColorHint="@color/sabor_gray_text"/>
+
         <TextView
             android:id="@+id/tvUbicacionHome"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minHeight="48dp"
+            android:drawableStart="@drawable/ic_ubicacion_linea"
+            android:drawablePadding="6dp"
+            android:drawableTint="@color/sabor_green_dark"
             android:gravity="center_vertical"
-            android:text="📍 Santa Tecla, La Libertad (predeterminada)"
+            android:text="Santa Tecla, La Libertad (predeterminada)"
             android:textColor="@color/sabor_green_dark"
             android:textStyle="bold"/>
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:text="Categorías"
-            android:textStyle="bold"
-            android:layout_marginTop="12dp"/>
+            android:textColor="@color/sabor_black_text"
+            android:textStyle="bold"/>
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:scrollbars="none"
-            android:layout_marginBottom="16dp">
+            android:layout_marginBottom="16dp"
+            android:scrollbars="none">
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chipGroupHome"
                 android:layout_width="wrap_content"
@@ -65,40 +89,42 @@
                 app:singleSelection="true"
                 app:selectionRequired="true">
                 <com.google.android.material.chip.Chip
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Sabor.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Todos"
                     android:checked="true"/>
                 <com.google.android.material.chip.Chip
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Sabor.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Típica"/>
                 <com.google.android.material.chip.Chip
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Sabor.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Hamburguesas"/>
                 <com.google.android.material.chip.Chip
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Sabor.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Pizza"/>
                 <com.google.android.material.chip.Chip
-                    style="@style/Widget.Material3.Chip.Filter"
+                    style="@style/Widget.Sabor.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Cafés"/>
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
             android:text="Cerca de ti"
-            android:textStyle="bold"
+            android:textColor="@color/sabor_black_text"
             android:textSize="18sp"
-            android:layout_marginBottom="8dp"/>
+            android:textStyle="bold"/>
         <TextView
             android:id="@+id/tvVacioHome"
             android:layout_width="match_parent"

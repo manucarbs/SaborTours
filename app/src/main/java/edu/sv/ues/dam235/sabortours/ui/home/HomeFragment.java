@@ -76,7 +76,7 @@ public class HomeFragment extends Fragment {
         // Cuando llega el GPS, las distancias y el orden se recalculan solos
         UbicacionGps.cambios().observe(getViewLifecycleOwner(), c -> aplicar());
         TextView tvUbicacion = view.findViewById(R.id.tvUbicacionHome);
-        UbicacionGps.etiqueta().observe(getViewLifecycleOwner(), t -> tvUbicacion.setText("📍 " + t));
+        UbicacionGps.etiqueta().observe(getViewLifecycleOwner(), t -> tvUbicacion.setText(t));
         tvUbicacion.setOnClickListener(v -> ((HomeActivity) requireActivity()).pedirUbicacion());
 
         TextView tvSaludo = view.findViewById(R.id.tvSaludo);

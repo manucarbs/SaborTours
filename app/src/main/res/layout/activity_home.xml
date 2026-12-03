@@ -16,8 +16,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:menu="@menu/bottom_nav_menu"
-        app:itemIconTint="@color/nav_item_color"
-        app:itemTextColor="@color/nav_item_color"
         app:paddingBottomSystemWindowInsets="false"
         android:background="@color/sabor_white"
         app:layout_constraintBottom_toBottomOf="parent" />

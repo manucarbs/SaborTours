@@ -28,7 +28,6 @@ public class LoginActivity extends AppCompatActivity {
 
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
-        cbPropietario = findViewById(R.id.cbPropietario);
         btnLogin = findViewById(R.id.btnLogin);
 
         btnLogin.setOnClickListener(v -> iniciarSesion());
@@ -56,15 +55,7 @@ public class LoginActivity extends AppCompatActivity {
                                     return;
                                 }
                                 Usuario u = Sesion.deDocumento(uid, doc);
-                                boolean esNegocio = "comerciante".equals(u.rol);
-                                if (esNegocio != cbPropietario.isChecked()) {
-                                    auth.signOut();
-                                    fallo(esNegocio
-                                            ? "Esta es una cuenta de negocio: marca \"Soy propietario\""
-                                            : "Esta es una cuenta de cliente: desmarca \"Soy propietario\"");
-                                    return;
-                                }
-                                Sesion.entrar(this, u);
+                                Sesion.entrar(this, u);   // el rol de la cuenta decide a qué pantalla va
                             })
                             .addOnFailureListener(e -> {
                                 auth.signOut();
