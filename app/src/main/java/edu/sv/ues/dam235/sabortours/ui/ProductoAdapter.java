@@ -34,8 +34,10 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.ViewHo
         Producto p = lista.get(position);
         h.tvNombre.setText(p.nombre);
         h.tvPrecio.setText(String.format(Locale.US, "$%.2f", p.precio));
-        Glide.with(h.itemView.getContext()).load(p.imagenUrl)
-                .placeholder(android.R.drawable.ic_menu_gallery).into(h.ivProducto);
+        boolean hayFoto = p.imagenUrl != null && !p.imagenUrl.isEmpty();
+        h.ivProducto.setVisibility(hayFoto ? View.VISIBLE : View.GONE);
+        if (hayFoto) Glide.with(h.itemView.getContext()).load(p.imagenUrl).into(h.ivProducto);
+        else Glide.with(h.itemView.getContext()).clear(h.ivProducto);
     }
 
     @Override

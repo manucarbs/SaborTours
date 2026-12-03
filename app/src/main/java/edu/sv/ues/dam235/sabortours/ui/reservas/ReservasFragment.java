@@ -50,6 +50,12 @@ public class ReservasFragment extends Fragment {
         return view;
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        repo.sincronizarMisReservas();
+    }
+
     // Cambia entre "Próximas" e "Historial" observando la consulta que corresponde
     private void mostrar(boolean proximas) {
         if (fuente != null) fuente.removeObservers(getViewLifecycleOwner());

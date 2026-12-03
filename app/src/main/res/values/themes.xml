@@ -1,11 +1,108 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+
     <style name="Base.Theme.SaborTours" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/sabor_green_dark</item>
+        <item name="colorOnPrimary">@color/sabor_on_primary</item>
+        <item name="colorPrimaryContainer">@color/sabor_green_container</item>
+        <item name="colorOnPrimaryContainer">@color/sabor_on_green_container</item>
+        <item name="colorSecondary">@color/sabor_green_light</item>
+        <item name="colorOnSecondary">@color/sabor_on_primary</item>
+        <item name="colorSecondaryContainer">@color/sabor_green_container</item>
+        <item name="colorOnSecondaryContainer">@color/sabor_on_green_container</item>
+        <item name="colorError">@color/sabor_red</item>
+        <item name="colorErrorContainer">@color/sabor_red_container</item>
+        <item name="android:colorBackground">@color/sabor_cream</item>
+        <item name="colorSurface">@color/sabor_white</item>
+        <item name="colorOnSurface">@color/sabor_black_text</item>
+        <item name="colorOnSurfaceVariant">@color/sabor_gray_text</item>
+        <item name="colorOutline">@color/sabor_outline_strong</item>
+        <item name="colorOutlineVariant">@color/sabor_outline</item>
+
+        <item name="materialButtonStyle">@style/Widget.Sabor.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.Sabor.Button.Outlined</item>
+        <item name="textInputStyle">@style/Widget.Sabor.TextInput</item>
+        <item name="bottomNavigationStyle">@style/Widget.Sabor.BottomNav</item>
+        <item name="materialCardViewStyle">@style/Widget.Sabor.Card</item>
     </style>
 
     <style name="Theme.SaborTours" parent="Base.Theme.SaborTours" />
+
+    <!-- Botones -->
+    <style name="Widget.Sabor.Button" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/btn_bg</item>
+        <item name="android:textColor">@color/btn_fg</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+    <style name="Widget.Sabor.Button.Danger">
+        <item name="backgroundTint">@color/btn_bg_danger</item>
+    </style>
+
+    <style name="Widget.Sabor.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">@color/btn_fg_outlined</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="strokeColor">@color/sabor_outline_strong</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+    <style name="Widget.Sabor.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/btn_fg_outlined</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Campos de texto -->
+    <style name="Widget.Sabor.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/box_stroke</item>
+        <item name="boxBackgroundColor">@color/sabor_white</item>
+        <item name="hintTextColor">@color/sabor_green_dark</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+
+    <!-- Chips de categoría y filtros -->
+    <style name="ShapeAppearanceOverlay.Sabor.Chip" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+
+    <style name="Widget.Sabor.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="chipStrokeColor">@color/chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:textSize">13sp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipIconVisible">false</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.Sabor.Chip</item>
+    </style>
+
+    <!-- Barra de navegación inferior -->
+    <style name="Widget.Sabor.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/sabor_white</item>
+        <item name="itemIconTint">@color/nav_item</item>
+        <item name="itemTextColor">@color/nav_item</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Sabor.BottomNav.Indicator</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="Widget.Sabor.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/sabor_green_container</item>
+    </style>
+
+    <!-- Tarjetas planas con borde fino -->
+    <style name="Widget.Sabor.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/sabor_white</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardCornerRadius">14dp</item>
+        <item name="strokeColor">@color/sabor_outline</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
 
     <style name="ShapeAppearanceOverlay.Sabor.Circular" parent="">
         <item name="cornerFamily">rounded</item>

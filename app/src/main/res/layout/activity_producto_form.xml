@@ -16,7 +16,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="8dp"
-            android:text="← Volver"
+            android:text="Volver"
             android:textColor="@color/sabor_gray_text"/>
 
         <TextView
@@ -63,7 +63,7 @@
             android:layout_marginBottom="8dp"
             android:contentDescription="Foto del producto"
             android:scaleType="centerCrop"
-            android:src="@android:drawable/ic_menu_gallery"/>
+            android:visibility="gone"/>
 
         <LinearLayout
             android:layout_width="match_parent"

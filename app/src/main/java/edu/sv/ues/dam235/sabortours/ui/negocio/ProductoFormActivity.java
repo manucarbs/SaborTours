@@ -104,9 +104,11 @@ public class ProductoFormActivity extends AppCompatActivity {
     private void mostrarFoto() {
         if (imagenUrl == null) {
             Glide.with(this).clear(ivFoto);
-            ivFoto.setImageResource(android.R.drawable.ic_menu_gallery);
+            ivFoto.setImageDrawable(null);
+            ivFoto.setVisibility(View.GONE);        // sin foto no hay recuadro
             tvQuitarFoto.setVisibility(View.GONE);
         } else {
+            ivFoto.setVisibility(View.VISIBLE);
             Glide.with(this).load(imagenUrl).into(ivFoto);
             tvQuitarFoto.setVisibility(View.VISIBLE);
         }
@@ -121,7 +123,7 @@ public class ProductoFormActivity extends AppCompatActivity {
                 imagenUrl = dataUri;
                 fotoCambiada = true;
                 mostrarFoto();
-                tvFotoInfo.setText("✔ Foto lista (" + (bytes / 1024) + " KB)");
+                tvFotoInfo.setText("Foto lista (" + (bytes / 1024) + " KB)");
                 btnFoto.setEnabled(true);
             }
             @Override public void error(String mensaje) {

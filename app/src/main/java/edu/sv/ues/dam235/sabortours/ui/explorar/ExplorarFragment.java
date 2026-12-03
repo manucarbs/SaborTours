@@ -40,6 +40,7 @@ import edu.sv.ues.dam235.sabortours.ui.home.RestauranteAdapter;
 import edu.sv.ues.dam235.sabortours.util.FiltroRestaurantes;
 import edu.sv.ues.dam235.sabortours.util.Ubicacion;
 import edu.sv.ues.dam235.sabortours.util.UbicacionGps;
+import androidx.recyclerview.widget.GridLayoutManager;
 
 public class ExplorarFragment extends Fragment {
 
@@ -67,8 +68,8 @@ public class ExplorarFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_explorar, container, false);
 
         rv = view.findViewById(R.id.rvExplorar);
-        rv.setLayoutManager(new LinearLayoutManager(getContext()));
-        adapter = new RestauranteAdapter();
+        rv.setLayoutManager(new GridLayoutManager(getContext(), 2));   // dos tarjetas por fila
+        adapter = new RestauranteAdapter(true);                        // versión compacta
         rv.setAdapter(adapter);
         tvVacio = view.findViewById(R.id.tvVacio);
         contenedorMapa = view.findViewById(R.id.contenedorMapaExplorar);
@@ -213,7 +214,7 @@ public class ExplorarFragment extends Fragment {
 
     private static String resumen(Restaurante r) {
         Double km = Ubicacion.distanciaKm(r.latitud, r.longitud);
-        String valoracion = r.numResenas == 0 ? "Sin reseñas" : String.format(Locale.US, "⭐ %.1f", r.rating);
+        String valoracion = r.numResenas == 0 ? "Sin reseñas" : String.format(Locale.US, "%.1f", r.rating);
         return valoracion + (km == null ? "" : " · " + km + " km");
     }
 }

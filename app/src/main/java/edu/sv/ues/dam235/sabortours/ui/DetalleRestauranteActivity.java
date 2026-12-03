@@ -37,10 +37,22 @@ import com.google.android.gms.maps.GoogleMapOptions;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
+import java.util.ArrayList;
+import java.util.List;
+import edu.sv.ues.dam235.sabortours.data.local.Producto;
+import android.view.LayoutInflater;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import com.bumptech.glide.Glide;
 
 public class DetalleRestauranteActivity extends AppCompatActivity {
     private GoogleMap gmap;
     private Restaurante restauranteActual;
+    private static final int MENU_VISIBLE = 4;   // productos que se ven antes de pulsar "Ver más"
+    private List<Producto> menuCompleto = new ArrayList<>();
+    private boolean menuExpandido = false;
+    private LinearLayout contenedorMenu;
+    private MaterialButton btnVerMas;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -66,12 +78,12 @@ public class DetalleRestauranteActivity extends AppCompatActivity {
             gmap = g;
             pintarMapa();
         });
-
-        RecyclerView rvMenu = findViewById(R.id.rvMenu);
-        rvMenu.setLayoutManager(new GridLayoutManager(this, 2));
-        rvMenu.setNestedScrollingEnabled(false);
-        ProductoAdapter adapter = new ProductoAdapter();
-        rvMenu.setAdapter(adapter);
+        contenedorMenu = findViewById(R.id.contenedorMenu);
+        btnVerMas = findViewById(R.id.btnVerMasMenu);
+        btnVerMas.setOnClickListener(v -> {
+            menuExpandido = !menuExpandido;
+            pintarMenu();
+        });
 
         RestauranteRepository repo = new RestauranteRepository(this);
         repo.sincronizarProductos(restauranteId);   // baja el menú más reciente
@@ -124,7 +136,7 @@ public class DetalleRestauranteActivity extends AppCompatActivity {
             tvDesc.setText(r.descripcion);
             tvRating.setText(r.numResenas == 0
                     ? "Sin reseñas aún"
-                    : String.format(Locale.US, "⭐ %.1f · %d %s", r.rating, r.numResenas,
+                    : String.format(Locale.US, "%.1f · %d %s", r.rating, r.numResenas,
                     r.numResenas == 1 ? "reseña" : "reseñas"));
 
             boolean abierto = Horario.abiertoAhora(r.apertura, r.cierre);
@@ -134,7 +146,7 @@ public class DetalleRestauranteActivity extends AppCompatActivity {
             tvEstado.setTextColor(ContextCompat.getColor(this,
                     abierto ? R.color.sabor_green_dark : R.color.sabor_gray_text));
 
-            Glide.with(this).load(r.imagenUrl).placeholder(android.R.drawable.ic_menu_gallery).into(ivImagen);
+            Glide.with(this).load(r.imagenUrl).placeholder(R.drawable.bg_placeholder).into(ivImagen);
             mostrarMapa(r);
 
             btnReservar.setOnClickListener(v -> {
@@ -146,9 +158,62 @@ public class DetalleRestauranteActivity extends AppCompatActivity {
         });
 
         repo.productos(restauranteId).observe(this, lista -> {
-            adapter.setLista(lista);
+            menuCompleto = lista;
+            pintarMenu();
             tvMenuVacio.setVisibility(lista.isEmpty() ? View.VISIBLE : View.GONE);
         });
+    }
+
+    // Muestra solo los primeros MENU_VISIBLE (por orden alfabético); "Ver más" despliega el resto.
+    // Las tarjetas se arman en filas de dos: el alto siempre se recalcula bien dentro del ScrollView.
+    private void pintarMenu() {
+        int total = menuCompleto.size();
+        boolean hayMas = total > MENU_VISIBLE;
+        List<Producto> visibles = (menuExpandido || !hayMas)
+                ? menuCompleto
+                : menuCompleto.subList(0, MENU_VISIBLE);
+
+        contenedorMenu.removeAllViews();
+        LayoutInflater inflater = LayoutInflater.from(this);
+        for (int i = 0; i < visibles.size(); i += 2) {
+            LinearLayout fila = new LinearLayout(this);
+            fila.setOrientation(LinearLayout.HORIZONTAL);
+            fila.setLayoutParams(new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            for (int j = i; j < i + 2; j++) {
+                if (j < visibles.size()) {
+                    fila.addView(crearTarjetaProducto(inflater, fila, visibles.get(j)));
+                } else {
+                    // Si el número es impar, un hueco mantiene la tarjeta a media pantalla
+                    View hueco = new View(this);
+                    hueco.setLayoutParams(new LinearLayout.LayoutParams(0, 1, 1f));
+                    fila.addView(hueco);
+                }
+            }
+            contenedorMenu.addView(fila);
+        }
+
+        btnVerMas.setVisibility(hayMas ? View.VISIBLE : View.GONE);
+        btnVerMas.setText(menuExpandido ? "Ver menos" : "Ver más (" + (total - MENU_VISIBLE) + ")");
+    }
+
+    private View crearTarjetaProducto(LayoutInflater inflater, ViewGroup fila, Producto p) {
+        View v = inflater.inflate(R.layout.item_producto, fila, false);
+        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) v.getLayoutParams();
+        lp.width = 0;
+        lp.weight = 1f;                 // cada tarjeta ocupa la mitad de la fila
+        v.setLayoutParams(lp);
+
+        ((TextView) v.findViewById(R.id.tvProductoNombre)).setText(p.nombre);
+        ((TextView) v.findViewById(R.id.tvProductoPrecio))
+                .setText(String.format(Locale.US, "$%.2f", p.precio));
+
+        ImageView foto = v.findViewById(R.id.ivProducto);
+        boolean hayFoto = p.imagenUrl != null && !p.imagenUrl.isEmpty();
+        foto.setVisibility(hayFoto ? View.VISIBLE : View.GONE);
+        if (hayFoto) Glide.with(this).load(p.imagenUrl).into(foto);
+        return v;
     }
 
     private void mostrarDialogoResena(ResenaRepository repo, String restauranteId, Resena actual) {

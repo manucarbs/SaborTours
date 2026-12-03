@@ -64,19 +64,11 @@ public class HomeFragment extends Fragment {
             }
         });
 
-        ChipGroup grupo = view.findViewById(R.id.chipGroupHome);
-        ChipsCategorias.llenar(grupo);
-        grupo.setOnCheckedStateChangeListener((g, ids) -> {
-            if (ids.isEmpty()) return;
-            Chip chip = g.findViewById(ids.get(0));
-            categoria = chip.getText().toString();
-            aplicar();
-        });
 
         // Cuando llega el GPS, las distancias y el orden se recalculan solos
         UbicacionGps.cambios().observe(getViewLifecycleOwner(), c -> aplicar());
         TextView tvUbicacion = view.findViewById(R.id.tvUbicacionHome);
-        UbicacionGps.etiqueta().observe(getViewLifecycleOwner(), t -> tvUbicacion.setText("📍 " + t));
+        UbicacionGps.etiqueta().observe(getViewLifecycleOwner(), t -> tvUbicacion.setText(t));
         tvUbicacion.setOnClickListener(v -> ((HomeActivity) requireActivity()).pedirUbicacion());
 
         TextView tvSaludo = view.findViewById(R.id.tvSaludo);
@@ -87,7 +79,7 @@ public class HomeFragment extends Fragment {
     }
 
     private void aplicar() {
-        List<Restaurante> res = FiltroRestaurantes.aplicar(todos, categoria, texto, false);
+        List<Restaurante> res = FiltroRestaurantes.aplicarInicio(todos, categoria, texto);
         adapter.setLista(res);
         tvVacio.setText(todos.isEmpty() ? "Aún no hay restaurantes para mostrar" : "No encontramos resultados");
         tvVacio.setVisibility(res.isEmpty() ? View.VISIBLE : View.GONE);

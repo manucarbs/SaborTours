@@ -44,8 +44,13 @@ public class ProductoNegocioAdapter extends RecyclerView.Adapter<ProductoNegocio
         h.tvNombre.setText(p.nombre);
         h.tvPrecio.setText(String.format(Locale.US, "$%.2f", p.precio));
         h.tvEstado.setVisibility(p.disponible ? View.GONE : View.VISIBLE);
-        Glide.with(h.itemView.getContext()).load(p.imagenUrl)
-                .placeholder(android.R.drawable.ic_menu_gallery).into(h.ivImagen);
+
+        // Sin foto no hay recuadro: el espacio de la imagen solo existe si hay foto
+        boolean hayFoto = p.imagenUrl != null && !p.imagenUrl.isEmpty();
+        h.ivImagen.setVisibility(hayFoto ? View.VISIBLE : View.GONE);
+        if (hayFoto) Glide.with(h.itemView.getContext()).load(p.imagenUrl).into(h.ivImagen);
+        else Glide.with(h.itemView.getContext()).clear(h.ivImagen);
+
         h.btnEditar.setOnClickListener(v -> acciones.editar(p));
         h.btnEliminar.setOnClickListener(v -> acciones.eliminar(p));
     }
