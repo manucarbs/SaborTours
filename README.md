@@ -1,72 +1,117 @@
-\# SaborTours
+# SaborTours
 
+Aplicación móvil nativa para Android desarrollada como proyecto académico para la asignatura **Diseño de Aplicaciones Móviles (DAM235)** de la Universidad de El Salvador (UES).
 
+SaborTours permite a los usuarios explorar restaurantes, consultar sus catálogos de productos, guardar favoritos, gestionar reservaciones, realizar pagos y compartir sus experiencias mediante reseñas.
 
-Aplicación móvil nativa para Android desarrollada para la materia Diseño de Aplicaciones Móviles (DAM235 - UES). Permite explorar restaurantes y su catálogo de productos, guardar favoritos, gestionar reservas y publicar reseñas.
+## Funcionalidades principales
 
+- **Catálogo de restaurantes y productos:** exploración de establecimientos disponibles y consulta de información detallada sobre sus platillos y productos.
+- **Gestión de reservas:** creación, consulta y seguimiento de reservaciones en restaurantes.
+- **Favoritos:** posibilidad de guardar restaurantes y productos de interés para acceder a ellos fácilmente.
+- **Reseñas y calificaciones:** publicación de comentarios y valoraciones sobre las experiencias en los establecimientos.
+- **Gestión de usuarios:** registro e inicio de sesión para administrar la información personal y asociar reservas, reseñas y favoritos a cada usuario.
+- **Pagos en línea:** integración con Stripe para procesar pagos electrónicos de forma segura.
+- **Ubicación y mapas:** integración con Google Maps para visualizar ubicaciones de restaurantes y facilitar su localización.
 
+## Tecnologías utilizadas
 
-\## Funcionalidades principales
+| Categoría | Tecnología |
+|---|---|
+| Lenguajes | Java / Kotlin |
+| Plataforma | Android SDK |
+| Interfaces | XML Layouts |
+| Componentes UI | Material Components, ConstraintLayout |
+| Listas y navegación | RecyclerView, ViewPager2 |
+| Arquitectura | ViewModel, LiveData |
+| Base de datos local | Room (SQLite) |
+| Acceso a datos | DAO (Data Access Objects) |
+| Carga de imágenes | Glide |
+| Procesamiento de pagos | Stripe |
+| Mapas y geolocalización | Google Maps SDK |
+| Servicios de Google | Google Services |
 
+## Requisitos previos
 
+Antes de ejecutar el proyecto, asegúrate de contar con las siguientes herramientas:
 
-\- \*\*Catálogo de restaurantes y productos:\*\* consulta de establecimientos disponibles y detalle de platillos o productos ofrecidos.
+- **Android Studio:** versión compatible con Android Gradle Plugin (AGP) 9.4.1.
+- **Gradle:** 9.6.0, administrado mediante Gradle Wrapper.
+- **JDK:** versión 17 o superior.
+- **Google Services:** archivo de configuración `google-services.json` ubicado dentro del directorio `app/`.
+- **Google Maps:** configuración de API Key para habilitar los servicios de mapas.
+- **Stripe:** configuración de las credenciales necesarias para la integración de pagos.
 
-\- \*\*Reservas:\*\* creación, visualización y seguimiento de reservaciones en restaurantes.
+## Instalación y ejecución
 
-\- \*\*Favoritos:\*\* guardado rápido de restaurantes o productos de interés por usuario.
+1. Clonar el repositorio:
 
-\- \*\*Reseñas:\*\* calificación y comentarios sobre la experiencia en cada lugar.
+   ```bash
+   git clone <URL_DEL_REPOSITORIO>
+   ```
 
-\- \*\*Gestión de usuarios:\*\* registro e inicio de sesión para asociar reservas, reseñas y favoritos.
+2. Ingresar al directorio del proyecto:
 
+   ```bash
+   cd SaborTours
+   ```
 
+3. Cambiar a la rama de desarrollo:
 
-\## Stack técnico
+   ```bash
+   git checkout develop
+   ```
 
+4. Configurar Google Services:
 
+   Colocar el archivo `google-services.json` dentro del directorio `app/`.
 
-\- \*\*Lenguaje:\*\* Java / Kotlin (Android SDK)
+5. Configurar Google Maps:
 
-\- \*\*Interfaz:\*\* XML Layouts, Material Components, ConstraintLayout, RecyclerView, ViewPager2
+   Agregar la API Key correspondiente y verificar que los servicios necesarios estén habilitados en Google Cloud Console.
 
-\- \*\*Arquitectura y estado:\*\* ViewModel, LiveData
+6. Configurar Stripe:
 
-\- \*\*Persistencia local:\*\* Room (SQLite) con DAOs para usuarios, restaurantes, productos, reservas, reseñas y favoritos
+   Incorporar las credenciales de Stripe mediante el mecanismo de configuración definido por el proyecto. Las claves secretas deben mantenerse fuera del código fuente y del repositorio.
 
-\- \*\*Carga de imágenes:\*\* Glide
+7. Abrir el proyecto desde Android Studio.
 
-\- \*\*Servicios:\*\* Google Services (`google-services.json`)
+8. Esperar a que Gradle sincronice las dependencias y finalice la configuración del proyecto.
 
+9. Seleccionar un dispositivo virtual (emulador) o conectar un dispositivo Android físico.
 
+10. Ejecutar la aplicación utilizando la opción **Run** de Android Studio.
 
-\## Requisitos previos
+## Estructura del proyecto
 
+La organización del código sigue la estructura estándar de un proyecto Android:
 
+```text
+SaborTours/
+├── app/
+│   ├── src/
+│   │   └── main/
+│   │       ├── java/
+│   │       │   └── edu/sv/ues/dam235/sabortours/
+│   │       ├── res/
+│   │       └── AndroidManifest.xml
+│   ├── build.gradle
+│   └── google-services.json
+├── gradle/
+│   └── wrapper/
+├── build.gradle
+├── settings.gradle
+└── gradlew
+```
 
-\- \*\*Android Studio\*\* compatible con \*\*Android Gradle Plugin (AGP) 9.4.1\*\*
+*Nota: la estructura mostrada es una referencia general de la organización del proyecto.*
 
-\- \*\*Gradle:\*\* 9.6.0 (incluido mediante Gradle Wrapper)
+## Contexto académico
 
-\- \*\*JDK:\*\* 17 o superior
+**Asignatura:** Diseño de Aplicaciones Móviles (DAM235)  
+**Institución:** Universidad de El Salvador (UES)  
+**Plataforma:** Android
 
-\- Archivo `google-services.json` dentro de `app/`
+---
 
-
-
-\## Cómo ejecutar el proyecto
-
-
-
-1\. Clona el repositorio y cámbiate a la rama de desarrollo:
-
-&#x20;  ```bash
-
-&#x20;  git clone <URL\_DEL\_REPOSITORIO>
-
-&#x20;  cd SaborTours
-
-&#x20;  git checkout develop
-
-
-
+**SaborTours** — Explora restaurantes, descubre sabores y comparte experiencias.
