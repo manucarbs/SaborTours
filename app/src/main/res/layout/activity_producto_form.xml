@@ -63,7 +63,7 @@
             android:layout_marginBottom="8dp"
             android:contentDescription="Foto del producto"
             android:scaleType="centerCrop"
-            android:src="@drawable/bg_placeholder"/>
+            android:visibility="gone"/>
 
         <LinearLayout
             android:layout_width="match_parent"

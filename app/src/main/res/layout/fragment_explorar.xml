@@ -82,17 +82,27 @@
             android:orientation="horizontal">
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipRating"
-                style="@style/Widget.Sabor.Chip.Filter"
+                style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Mejor valorados" />
+                android:text="Mejor valorados"
+                app:checkedIconVisible="false"
+                app:chipIcon="@drawable/ic_estrella"
+                app:chipIconSize="18dp"
+                app:chipIconTint="@color/sabor_star"
+                app:chipIconVisible="true" />
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipFavoritos"
-                style="@style/Widget.Sabor.Chip.Filter"
+                style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:text="Favoritos" />
+                android:text="Favoritos"
+                app:checkedIconVisible="false"
+                app:chipIcon="@drawable/ic_favorito_on"
+                app:chipIconSize="18dp"
+                app:chipIconTint="@color/sabor_heart"
+                app:chipIconVisible="true" />
         </LinearLayout>
     </HorizontalScrollView>
 

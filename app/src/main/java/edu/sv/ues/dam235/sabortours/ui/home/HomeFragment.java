@@ -64,14 +64,6 @@ public class HomeFragment extends Fragment {
             }
         });
 
-        ChipGroup grupo = view.findViewById(R.id.chipGroupHome);
-        ChipsCategorias.llenar(grupo);
-        grupo.setOnCheckedStateChangeListener((g, ids) -> {
-            if (ids.isEmpty()) return;
-            Chip chip = g.findViewById(ids.get(0));
-            categoria = chip.getText().toString();
-            aplicar();
-        });
 
         // Cuando llega el GPS, las distancias y el orden se recalculan solos
         UbicacionGps.cambios().observe(getViewLifecycleOwner(), c -> aplicar());

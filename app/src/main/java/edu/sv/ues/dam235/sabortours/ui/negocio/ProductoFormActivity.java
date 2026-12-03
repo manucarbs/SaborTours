@@ -105,8 +105,10 @@ public class ProductoFormActivity extends AppCompatActivity {
         if (imagenUrl == null) {
             Glide.with(this).clear(ivFoto);
             ivFoto.setImageDrawable(null);
+            ivFoto.setVisibility(View.GONE);        // sin foto no hay recuadro
             tvQuitarFoto.setVisibility(View.GONE);
         } else {
+            ivFoto.setVisibility(View.VISIBLE);
             Glide.with(this).load(imagenUrl).into(ivFoto);
             tvQuitarFoto.setVisibility(View.VISIBLE);
         }
