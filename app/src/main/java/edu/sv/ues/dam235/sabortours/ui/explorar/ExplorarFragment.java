@@ -213,7 +213,7 @@ public class ExplorarFragment extends Fragment {
 
     private static String resumen(Restaurante r) {
         Double km = Ubicacion.distanciaKm(r.latitud, r.longitud);
-        String valoracion = r.numResenas == 0 ? "Sin reseñas" : String.format(Locale.US, "⭐ %.1f", r.rating);
+        String valoracion = r.numResenas == 0 ? "Sin reseñas" : String.format(Locale.US, "%.1f", r.rating);
         return valoracion + (km == null ? "" : " · " + km + " km");
     }
 }

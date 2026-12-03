@@ -68,12 +68,6 @@
                 android:layout_height="wrap_content"
                 android:inputType="textPassword"/>
         </com.google.android.material.textfield.TextInputLayout>
-        <CheckBox
-            android:id="@+id/cbPropietario"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Soy propietario de un negocio"
-            android:textColor="@color/sabor_black_text" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogin"
             android:layout_width="match_parent"
@@ -81,7 +75,7 @@
             android:text="Iniciar Sesión"
             android:textSize="16sp"
             app:backgroundTint="@color/sabor_green_dark"
-            android:layout_marginTop="16dp"/>
+            android:layout_marginTop="24dp"/>
         <TextView
             android:id="@+id/tvCrearCuenta"
             android:layout_width="wrap_content"

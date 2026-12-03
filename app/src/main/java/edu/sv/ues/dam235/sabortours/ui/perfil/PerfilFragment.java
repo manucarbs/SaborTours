@@ -119,7 +119,7 @@ public class PerfilFragment extends Fragment {
                 fotoActual = dataUri;
                 fotoCambiada = true;
                 mostrarAvatar();
-                tvFotoInfo.setText("✔ Foto lista (" + (bytes / 1024) + " KB). Pulsa Guardar cambios.");
+                tvFotoInfo.setText("Foto lista (" + (bytes / 1024) + " KB). Pulsa Guardar cambios.");
                 btnFoto.setEnabled(true);
             }
             @Override public void error(String mensaje) {

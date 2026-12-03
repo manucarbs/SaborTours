@@ -236,7 +236,7 @@ public class ConfigNegocioFragment extends Fragment {
         if (!isAdded() || getView() == null) return;
         if (actual == null || actual.imagenUrl == null) {
             Glide.with(this).clear(ivFoto);
-            ivFoto.setImageResource(android.R.drawable.ic_menu_gallery);
+            ivFoto.setImageDrawable(null);
             tvQuitarFoto.setVisibility(View.GONE);
         } else {
             Glide.with(this).load(actual.imagenUrl).into(ivFoto);
@@ -257,7 +257,7 @@ public class ConfigNegocioFragment extends Fragment {
                 actual.imagenUrl = dataUri;
                 fotoCambiada = true;
                 mostrarFoto();
-                tvFotoInfo.setText("✔ Foto lista (" + (bytes / 1024) + " KB). Pulsa Guardar para publicarla.");
+                tvFotoInfo.setText("Foto lista (" + (bytes / 1024) + " KB). Pulsa Guardar para publicarla.");
                 btnFoto.setEnabled(true);
             }
             @Override public void error(String mensaje) {

@@ -1,15 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Colores principales SaborTours -->
+    <!-- Marca -->
     <color name="sabor_green_dark">#1B5E44</color>
     <color name="sabor_green_light">#2A7B5A</color>
-    <color name="sabor_cream">#FDF8F2</color>
+    <color name="sabor_green_container">#E4EFE9</color>
+    <color name="sabor_on_green_container">#154A36</color>
+    <color name="sabor_on_primary">#FFFFFF</color>
+
+    <!-- Superficies y texto -->
+    <color name="sabor_cream">#F7F2EA</color>
     <color name="sabor_white">#FFFFFF</color>
     <color name="sabor_gray_text">#6B7280</color>
     <color name="sabor_black_text">#1F2937</color>
+    <color name="sabor_outline">#E6DFD3</color>
+    <color name="sabor_outline_strong">#CBC2B2</color>
 
-    <!-- Modo oscuro (Dark Mode) -->
-    <bool name="barras_claras">true</bool>
+    <!-- Acentos -->
+    <color name="sabor_gold">#8A5A00</color>
     <color name="sabor_red">#8B0A0A</color>
     <color name="sabor_red_text">#8B0A0A</color>
+    <color name="sabor_red_container">#F5E3E3</color>
+
+    <!-- Distintivo de calificación (amarillo) -->
+    <color name="sabor_star">#F59E0B</color>
+    <color name="sabor_star_container">#FEF3C7</color>
+    <color name="sabor_star_text">#92400E</color>
+
+    <bool name="barras_claras">true</bool>
 </resources>

@@ -44,7 +44,7 @@ public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.
         h.tvCategoria.setText(tipo + " · " + r.precio);
         h.tvRating.setText(r.numResenas == 0
                 ? "Sin reseñas aún"
-                : String.format(Locale.US, "⭐ %.1f · %d reseñas", r.rating, r.numResenas));
+                : String.format(Locale.US, "%.1f · %d reseñas", r.rating, r.numResenas));
 
         Double km = Ubicacion.distanciaKm(r.latitud, r.longitud);
         if (km != null) {
@@ -54,8 +54,10 @@ public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.
             h.tvDistancia.setVisibility(View.GONE);
         }
 
-        Glide.with(h.itemView.getContext()).load(r.imagenUrl)
-                .placeholder(android.R.drawable.ic_menu_gallery).into(h.ivImagen);
+        boolean hayFoto = r.imagenUrl != null && !r.imagenUrl.isEmpty();
+        h.ivImagen.setVisibility(hayFoto ? View.VISIBLE : View.GONE);
+        if (hayFoto) Glide.with(h.itemView.getContext()).load(r.imagenUrl).into(h.ivImagen);
+        else Glide.with(h.itemView.getContext()).clear(h.ivImagen);
 
         h.itemView.setOnClickListener(v -> {
             Intent intent = new Intent(v.getContext(), DetalleRestauranteActivity.class);

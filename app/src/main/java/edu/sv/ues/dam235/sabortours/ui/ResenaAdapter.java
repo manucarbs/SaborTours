@@ -33,9 +33,7 @@ public class ResenaAdapter extends RecyclerView.Adapter<ResenaAdapter.ViewHolder
         Resena r = lista.get(position);
         h.tvAutor.setText(r.autorNombre);
 
-        StringBuilder estrellas = new StringBuilder();
-        for (int i = 1; i <= 5; i++) estrellas.append(i <= r.calificacion ? "★" : "☆");
-        h.tvEstrellas.setText(estrellas);
+        h.tvEstrellas.setText(r.calificacion + " de 5");
 
         boolean hayComentario = r.comentario != null && !r.comentario.isEmpty();
         h.tvComentario.setText(r.comentario);
