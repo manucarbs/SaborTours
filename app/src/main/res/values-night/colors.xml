@@ -10,4 +10,7 @@
     <bool name="barras_claras">false</bool>
     <color name="sabor_red">#B71C1C</color>
     <color name="sabor_red_text">#FF8A80</color>
+
+    <color name="sabor_green_container">#1F4D3A</color>
+    <color name="sabor_on_green_container">#BFE8D4</color>
 </resources>

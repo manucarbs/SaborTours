@@ -12,4 +12,8 @@
     <bool name="barras_claras">true</bool>
     <color name="sabor_red">#8B0A0A</color>
     <color name="sabor_red_text">#8B0A0A</color>
+
+    <!-- Verde suave para chips seleccionados y el indicador del menu -->
+<color name="sabor_green_container">#CDEBDD</color>
+    <color name="sabor_on_green_container">#0F3D2C</color>
 </resources>

@@ -48,7 +48,7 @@ public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.
 
         Double km = Ubicacion.distanciaKm(r.latitud, r.longitud);
         if (km != null) {
-            h.tvDistancia.setText(km + " km de distancia");
+            h.tvDistancia.setText("📍 " + km + " km");
             h.tvDistancia.setVisibility(View.VISIBLE);
         } else {
             h.tvDistancia.setVisibility(View.GONE);

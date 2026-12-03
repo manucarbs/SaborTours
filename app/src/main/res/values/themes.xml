@@ -1,8 +1,16 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.SaborTours" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/sabor_green_dark</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorPrimaryContainer">@color/sabor_green_container</item>
+        <item name="colorOnPrimaryContainer">@color/sabor_on_green_container</item>
+        <item name="colorSecondaryContainer">@color/sabor_green_container</item>
+        <item name="colorOnSecondaryContainer">@color/sabor_on_green_container</item>
+        <item name="android:colorBackground">@color/sabor_cream</item>
+        <item name="colorSurface">@color/sabor_white</item>
+        <item name="colorOnSurface">@color/sabor_black_text</item>
+        <item name="colorError">@color/sabor_red_text</item>
     </style>
 
     <style name="Theme.SaborTours" parent="Base.Theme.SaborTours" />
