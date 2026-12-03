@@ -124,7 +124,7 @@ public class DetalleRestauranteActivity extends AppCompatActivity {
             tvDesc.setText(r.descripcion);
             tvRating.setText(r.numResenas == 0
                     ? "Sin reseñas aún"
-                    : String.format(Locale.US, "⭐ %.1f · %d %s", r.rating, r.numResenas,
+                    : String.format(Locale.US, "%.1f · %d %s", r.rating, r.numResenas,
                     r.numResenas == 1 ? "reseña" : "reseñas"));
 
             boolean abierto = Horario.abiertoAhora(r.apertura, r.cierre);
@@ -134,7 +134,7 @@ public class DetalleRestauranteActivity extends AppCompatActivity {
             tvEstado.setTextColor(ContextCompat.getColor(this,
                     abierto ? R.color.sabor_green_dark : R.color.sabor_gray_text));
 
-            Glide.with(this).load(r.imagenUrl).placeholder(android.R.drawable.ic_menu_gallery).into(ivImagen);
+            Glide.with(this).load(r.imagenUrl).placeholder(R.drawable.bg_placeholder).into(ivImagen);
             mostrarMapa(r);
 
             btnReservar.setOnClickListener(v -> {
