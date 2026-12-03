@@ -25,6 +25,7 @@
     <color name="sabor_star">#F59E0B</color>
     <color name="sabor_star_container">#FEF3C7</color>
     <color name="sabor_star_text">#92400E</color>
+    <color name="sabor_heart">#E53935</color>
 
     <bool name="barras_claras">true</bool>
 </resources>

@@ -12,34 +12,20 @@
         android:orientation="vertical"
         android:padding="32dp"
         android:gravity="center_vertical">
-        <TextView
-            android:layout_width="wrap_content"
+        <ImageView
+            android:id="@+id/ivLogo"
+            android:layout_width="230dp"
             android:layout_height="wrap_content"
-            android:text="SaborTours"
-            android:textSize="36sp"
-            android:textStyle="bold"
-            android:textColor="@color/sabor_green_dark"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="40dp"/>
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="40dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="SaborTours, descubre el sabor de cada viaje"
+            android:src="@drawable/logo_sabortours"/>
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="¡Descubre el Sabor de Cada Viaje!"
-            android:textSize="16sp"
-            android:textColor="@color/sabor_gray_text"
             android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="40dp"/>
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="¡Bienvenido!"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:textColor="@color/sabor_black_text"
-            android:layout_marginBottom="8dp"/>
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
             android:text="Inicia sesión para continuar"
             android:textColor="@color/sabor_gray_text"
             android:layout_marginBottom="24dp"/>

@@ -15,12 +15,17 @@ import java.util.Locale;
 import edu.sv.ues.dam235.sabortours.R;
 import edu.sv.ues.dam235.sabortours.data.local.Restaurante;
 import edu.sv.ues.dam235.sabortours.ui.DetalleRestauranteActivity;
-import edu.sv.ues.dam235.sabortours.util.Ubicacion;
 import edu.sv.ues.dam235.sabortours.util.FiltroRestaurantes;
+import edu.sv.ues.dam235.sabortours.util.Ubicacion;
 
 public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.ViewHolder> {
 
     private List<Restaurante> lista = new ArrayList<>();
+    private final boolean compacto;   // true: tarjetas pequeñas para la cuadrícula de Explorar
+
+    public RestauranteAdapter() { this(false); }
+
+    public RestauranteAdapter(boolean compacto) { this.compacto = compacto; }
 
     public void setLista(List<Restaurante> nueva) {
         this.lista = nueva;
@@ -30,8 +35,8 @@ public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_restaurante, parent, false);
-        return new ViewHolder(view);
+        int layout = compacto ? R.layout.item_restaurante_compacto : R.layout.item_restaurante;
+        return new ViewHolder(LayoutInflater.from(parent.getContext()).inflate(layout, parent, false));
     }
 
     @Override
@@ -41,19 +46,27 @@ public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.
 
         h.tvNombre.setText(r.nombre);
         h.tvDestacado.setVisibility(FiltroRestaurantes.pesoPlan(r) > 0 ? View.VISIBLE : View.GONE);
-        h.tvCategoria.setText(tipo + " · " + r.precio);
-        h.tvRating.setText(r.numResenas == 0
-                ? "Sin reseñas aún"
-                : String.format(Locale.US, "%.1f · %d reseñas", r.rating, r.numResenas));
+        h.tvCategoria.setText(compacto ? tipo : tipo + " · " + r.precio);
+
+        // Calificación: en la tarjeta compacta, texto corto
+        if (r.numResenas == 0) {
+            h.tvRating.setText(compacto ? "Sin reseñas" : "Sin reseñas aún");
+        } else if (compacto) {
+            h.tvRating.setText(String.format(Locale.US, "%.1f (%d)", r.rating, r.numResenas));
+        } else {
+            h.tvRating.setText(String.format(Locale.US, "%.1f · %d %s", r.rating, r.numResenas,
+                    r.numResenas == 1 ? "reseña" : "reseñas"));
+        }
 
         Double km = Ubicacion.distanciaKm(r.latitud, r.longitud);
         if (km != null) {
-            h.tvDistancia.setText(km + " km de distancia");
+            h.tvDistancia.setText(compacto ? km + " km" : km + " km de distancia");
             h.tvDistancia.setVisibility(View.VISIBLE);
         } else {
             h.tvDistancia.setVisibility(View.GONE);
         }
 
+        // Sin foto no hay recuadro gris: el espacio de la imagen solo existe si hay foto
         boolean hayFoto = r.imagenUrl != null && !r.imagenUrl.isEmpty();
         h.ivImagen.setVisibility(hayFoto ? View.VISIBLE : View.GONE);
         if (hayFoto) Glide.with(h.itemView.getContext()).load(r.imagenUrl).into(h.ivImagen);

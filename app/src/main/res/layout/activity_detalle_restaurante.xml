@@ -102,11 +102,19 @@
                 android:textColor="@color/sabor_gray_text"
                 android:layout_marginTop="8dp"
                 android:visibility="gone"/>
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvMenu"
+            <LinearLayout
+                android:id="@+id/contenedorMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"/>
+                android:layout_marginTop="8dp"
+                android:orientation="vertical"/>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnVerMasMenu"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:visibility="gone"/>
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
